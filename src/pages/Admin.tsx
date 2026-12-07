@@ -192,7 +192,7 @@ export default function Admin({ initialView = 'overview' }: { initialView?: View
           ))}
         </nav>
         <div className="space-y-1 border-t border-ink/10 pt-4">
-          <Link to="/" className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-ink/65 hover:bg-ink/5">
+          <Link to="/home" className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-ink/65 hover:bg-ink/5">
             <Store size={17} /> View storefront
           </Link>
           <LogoutButton
@@ -225,6 +225,7 @@ export default function Admin({ initialView = 'overview' }: { initialView?: View
               <Bell size={16} />
               {toasts.length > 0 && <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-coral" />}
             </button>
+            <LogoutButton iconOnly />
             <span className="grid size-10 place-items-center rounded-full bg-indigo text-sm font-bold text-white">S</span>
           </div>
         </header>

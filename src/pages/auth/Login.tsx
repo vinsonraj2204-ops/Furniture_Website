@@ -25,11 +25,10 @@ export default function Login() {
   const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({})
   const [loading, setLoading] = useState(false)
 
-  const from = (location.state as { from?: string } | null)?.from ?? '/'
+  const from = (location.state as { from?: string } | null)?.from ?? '/home'
 
   useEffect(() => {
-    if (user?.role === 'customer') navigate(from, { replace: true })
-    if (user?.role === 'admin') navigate('/admin', { replace: true })
+    if (user) navigate(from, { replace: true })
   }, [user, from, navigate])
 
   const submit = async (e: React.FormEvent) => {

@@ -1,6 +1,6 @@
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from 'framer-motion'
-import { ShoppingBag, Menu, X, User } from 'lucide-react'
+import { ShoppingBag, Menu, X, User, ShieldCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useCart } from '../store/cart'
 import { useAuth } from '../store/auth'
@@ -75,6 +75,14 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-2">
+            {user?.role === 'admin' && (
+              <Link
+                to="/admin"
+                className="hidden items-center gap-1.5 rounded-full bg-coral px-4 py-2 text-sm font-bold text-white shadow-[0_8px_20px_-8px_rgba(255,90,60,0.7)] transition-transform hover:scale-105 sm:flex"
+              >
+                <ShieldCheck size={15} /> Back to admin
+              </Link>
+            )}
             <Link
               to={user ? '/profile' : '/login'}
               className="flex items-center gap-2 rounded-full border border-ink/10 bg-white/60 py-1 pl-1 pr-3 transition-colors hover:bg-white"
@@ -146,6 +154,11 @@ export default function Navbar() {
                 {l.label}
               </Link>
             ))}
+            {user?.role === 'admin' && (
+              <Link to="/admin" className="mt-1 flex items-center gap-2 rounded-2xl bg-coral px-4 py-3 text-base font-bold text-white">
+                <ShieldCheck size={17} /> Back to admin dashboard
+              </Link>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

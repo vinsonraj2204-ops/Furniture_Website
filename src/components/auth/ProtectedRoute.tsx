@@ -2,12 +2,11 @@ import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../../store/auth'
 
-/** Customer-only routes. Admins are bounced to /admin, guests to /login. */
+/** Storefront routes — any authenticated user (customer or admin previewing). Guests go to /login. */
 export function RequireAuth({ children }: { children: ReactNode }) {
   const { user } = useAuth()
   const location = useLocation()
   if (!user) return <Navigate to="/login" state={{ from: location.pathname + location.search }} replace />
-  if (user.role === 'admin') return <Navigate to="/admin" replace />
   return <>{children}</>
 }
 
@@ -16,6 +15,6 @@ export function RequireAdmin({ children }: { children: ReactNode }) {
   const { user } = useAuth()
   const location = useLocation()
   if (!user) return <Navigate to="/admin/login" state={{ from: location.pathname }} replace />
-  if (user.role !== 'admin') return <Navigate to="/" replace />
+  if (user.role !== 'admin') return <Navigate to="/home" replace />
   return <>{children}</>
 }

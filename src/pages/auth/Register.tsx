@@ -44,7 +44,7 @@ export default function Register() {
       setErrors({ email: res.error ?? 'Registration failed' })
       return
     }
-    navigate('/', { replace: true })
+    navigate('/home', { replace: true })
   }
 
   const inputCls = (bad?: string) =>

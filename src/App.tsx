@@ -5,7 +5,7 @@ import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CartProvider } from './store/cart'
-import { AuthProvider } from './store/auth'
+import { AuthProvider, useAuth } from './store/auth'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import CartDrawer from './components/CartDrawer'
@@ -76,6 +76,13 @@ function AdminRoute({ view }: { view: AdminView }) {
   )
 }
 
+/** `/` is a smart entry point: guests → /login, anyone signed in → /home. */
+function RootRedirect() {
+  const { user } = useAuth()
+  if (!user) return <Navigate to="/login" replace />
+  return <Navigate to="/home" replace />
+}
+
 function AnimatedRoutes() {
   const location = useLocation()
   const [wipe, setWipe] = useState<number | null>(null)
@@ -109,9 +116,11 @@ function AnimatedRoutes() {
             <Route path="/register" element={<Register />} />
             <Route path="/admin/login" element={<AdminLogin />} />
 
-            {/* customer routes — login required */}
-            <Route path="/" element={customer(<Home />)} />
-            <Route path="/home" element={<Navigate to="/" replace />} />
+            {/* entry point — resolves to /login or /home */}
+            <Route path="/" element={<RootRedirect />} />
+
+            {/* customer routes — any signed-in user (admins can preview) */}
+            <Route path="/home" element={customer(<Home />)} />
             <Route path="/shop" element={customer(<Shop />)} />
             <Route path="/product/:id" element={customer(<Product />)} />
             <Route path="/cart" element={customer(<CartPage />)} />
