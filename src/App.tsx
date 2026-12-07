@@ -52,13 +52,22 @@ function SmoothScroll() {
   return null
 }
 
-function Chrome() {
+function useBareChrome() {
   const { pathname } = useLocation()
-  const bare = AUTH_PATHS.includes(pathname) || pathname.startsWith('/admin')
+  return AUTH_PATHS.includes(pathname) || pathname.startsWith('/admin')
+}
+
+function TopChrome() {
+  const bare = useBareChrome()
+  if (bare) return null
+  return <Navbar />
+}
+
+function BottomChrome() {
+  const bare = useBareChrome()
   if (bare) return null
   return (
     <>
-      <Navbar />
       <Footer />
       <CartDrawer />
     </>
@@ -166,8 +175,9 @@ export default function App() {
         <AuthProvider>
           <SmoothScroll />
           <ScrollManager />
-          <Chrome />
+          <TopChrome />
           <AnimatedRoutes />
+          <BottomChrome />
         </AuthProvider>
       </CartProvider>
     </BrowserRouter>
